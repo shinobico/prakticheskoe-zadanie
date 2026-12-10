@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% for a in articles %}
+  <div class="item">
+    <h2><a href="{{ url_for('articles.view_article', article_id=a['id']) }}">{{ a['title'] }}</a></h2>
+    <div class="meta">{{ a['created_at'] }}</div>
+    <p>{{ a['body'][:200] }}{% if a['body']|length > 200 %}…{% endif %}</p>
+  </div>
+{% else %}
+  <div class="empty">Статей пока нет. <a href="{{ url_for('articles.create_article') }}">Создайте первую</a>.</div>
+{% endfor %}
+{% endblock %}

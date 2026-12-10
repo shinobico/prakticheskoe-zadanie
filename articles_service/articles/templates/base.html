@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Статьи{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('articles.static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="{{ url_for('articles.list_articles') }}">Статьи</a>
+    <a class="btn" href="{{ url_for('articles.create_article') }}">Новая статья</a>
+  </header>
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

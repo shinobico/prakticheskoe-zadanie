@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ article['title'] }}{% endblock %}
+{% block content %}
+<h1>{{ article['title'] }}</h1>
+<div class="meta">
+  Создана: {{ article['created_at'] }}
+  {% if article['updated_at'] != article['created_at'] %} · Изменена: {{ article['updated_at'] }}{% endif %}
+</div>
+<div class="body">{{ article['body'] }}</div>
+<div class="actions">
+  <a class="btn" href="{{ url_for('articles.edit_article', article_id=article['id']) }}">Редактировать</a>
+  <a href="{{ url_for('articles.list_articles') }}">Ко всем статьям</a>
+</div>
+{% endblock %}
